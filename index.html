@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อร่อยดี | Aroi Dee</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🍊</span>
+            <div>
+                <h2>อร่อยดี</h2>
+                <small>ร้านอาหารไทย</small>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">หน้าหลัก</a>
+            <a href="#menu">เมนูทั้งหมด</a>
+            <a href="#cart">🛒 ตะกร้า <span id="cart-count">0</span></a>
+        </nav>
+
+        <div class="table-number">♧ โต๊ะที่: 7</div>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">ความอร่อย พร้อมเสิร์ฟถึงโต๊ะคุณ</span>
+                <h1>ร้านอร่อยดี</h1>
+                <p>อร่อย สะดวก สั่งง่าย ๆ ผ่าน QR Code</p>
+
+                <div class="hero-features">
+                    <span>✦ วัตถุดิบสดใหม่</span>
+                    <span>♨ รสชาติอร่อย</span>
+                    <span>⚡ บริการรวดเร็ว</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search -->
+        <section class="search-section">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="⌕  ค้นหาเมนูที่ต้องการ..."
+            >
+        </section>
+
+        <!-- Categories -->
+        <section class="categories">
+            <button class="category active" data-category="ทั้งหมด">▦ ทั้งหมด</button>
+            <button class="category" data-category="อาหารจานเดียว">♜ อาหารจานเดียว</button>
+            <button class="category" data-category="กับข้าว">♨ กับข้าว</button>
+            <button class="category" data-category="เครื่องดื่ม">♧ เครื่องดื่ม</button>
+            <button class="category" data-category="ของหวาน">❀ ของหวาน</button>
+        </section>
+
+        <!-- Menu -->
+        <section class="menu-section" id="menu">
+            <div class="section-heading">
+                <div>
+                    <h2>เมนูแนะนำ</h2>
+                    <p>เลือกเมนูโปรด แล้วเพิ่มลงตะกร้าได้เลย</p>
+                </div>
+                <span class="menu-count">8 เมนู</span>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+
+                <article class="food-card" data-name="ข้าวกะเพราไก่" data-category="อาหารจานเดียว">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600" alt="ข้าวกะเพราไก่">
+                    <div class="food-info">
+                        <h3>ข้าวกะเพราไก่</h3>
+                        <p class="price">50 บาท</p>
+                        <button class="add-button" data-name="ข้าวกะเพราไก่" data-price="50">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="ข้าวผัดกุ้ง" data-category="อาหารจานเดียว">
+                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600" alt="ข้าวผัดกุ้ง">
+                    <div class="food-info">
+                        <h3>ข้าวผัดกุ้ง</h3>
+                        <p class="price">60 บาท</p>
+                        <button class="add-button" data-name="ข้าวผัดกุ้ง" data-price="60">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="ผัดไทยกุ้งสด" data-category="อาหารจานเดียว">
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600" alt="ผัดไทยกุ้งสด">
+                    <div class="food-info">
+                        <h3>ผัดไทยกุ้งสด</h3>
+                        <p class="price">70 บาท</p>
+                        <button class="add-button" data-name="ผัดไทยกุ้งสด" data-price="70">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="แกงเขียวหวานไก่" data-category="กับข้าว">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" alt="แกงเขียวหวานไก่">
+                    <div class="food-info">
+                        <h3>แกงเขียวหวานไก่</h3>
+                        <p class="price">60 บาท</p>
+                        <button class="add-button" data-name="แกงเขียวหวานไก่" data-price="60">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="ต้มยำกุ้ง" data-category="กับข้าว">
+                    <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="ต้มยำกุ้ง">
+                    <div class="food-info">
+                        <h3>ต้มยำกุ้ง</h3>
+                        <p class="price">80 บาท</p>
+                        <button class="add-button" data-name="ต้มยำกุ้ง" data-price="80">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="ผัดพริกแกงหมู" data-category="กับข้าว">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600" alt="ผัดพริกแกงหมู">
+                    <div class="food-info">
+                        <h3>ผัดพริกแกงหมู</h3>
+                        <p class="price">60 บาท</p>
+                        <button class="add-button" data-name="ผัดพริกแกงหมู" data-price="60">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="ข้าวเหนียวมะม่วง" data-category="ของหวาน">
+                    <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=600" alt="ข้าวเหนียวมะม่วง">
+                    <div class="food-info">
+                        <h3>ข้าวเหนียวมะม่วง</h3>
+                        <p class="price">50 บาท</p>
+                        <button class="add-button" data-name="ข้าวเหนียวมะม่วง" data-price="50">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+                <article class="food-card" data-name="ชาไทยเย็น" data-category="เครื่องดื่ม">
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600" alt="ชาไทยเย็น">
+                    <div class="food-info">
+                        <h3>ชาไทยเย็น</h3>
+                        <p class="price">40 บาท</p>
+                        <button class="add-button" data-name="ชาไทยเย็น" data-price="40">+ เพิ่มลงตะกร้า</button>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="no-results" class="no-results" hidden>ไม่พบเมนูที่ค้นหา</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>
+            <h3>🍊 อร่อยดี</h3>
+            <small>ร้านอาหารไทย</small>
+        </div>
+
+        <div class="footer-right">
+            <p>♡ ขอให้อร่อยนะครับ</p>
+            <small>ทุกจานปรุงสด ด้วยความใส่ใจจากครัวอร่อยดี</small>
+        </div>
+
+        <a href="admin-login.html" class="admin-link">สำหรับผู้ดูแลระบบ · Admin</a>
+    </footer>
+
+    <script src="js/menu.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการเมนูอาหาร | Aroi Dee</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fff7ed;
+            color: #333;
+        }
+
+        header {
+            background: #f97316;
+            color: white;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h3 {
+            color: #ea580c;
+            margin-top: 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #f97316;
+            color: white;
+        }
+
+        .secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .menu-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .menu-info {
+            padding: 15px;
+        }
+
+        .menu-info h4 {
+            margin: 0 0 8px;
+        }
+
+        .price {
+            color: #ea580c;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        .status {
+            color: #16a34a;
+            font-size: 13px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 15px auto;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🍊 Aroi Dee | จัดการเมนูอาหาร</h2>
+    <a class="back" href="admin-dashboard.html">← กลับหน้าหลัก</a>
+</header>
+
+<div class="container">
+
+    <section class="panel">
+        <h3 id="formTitle">➕ เพิ่มเมนูอาหาร</h3>
+
+        <form id="menuForm">
+
+            <label>ชื่ออาหาร</label>
+            <input type="text" id="menuName"
+                placeholder="เช่น ข้าวกะเพราหมูสับ" required>
+
+            <label>หมวดหมู่อาหาร</label>
+            <select id="menuCategory" required>
+                <option value="">เลือกหมวดหมู่</option>
+                <option value="อาหารจานเดียว">อาหารจานเดียว</option>
+                <option value="อาหารทานเล่น">อาหารทานเล่น</option>
+                <option value="เครื่องดื่ม">เครื่องดื่ม</option>
+                <option value="ของหวาน">ของหวาน</option>
+            </select>
+
+            <label>ราคา (บาท)</label>
+            <input type="number" id="menuPrice"
+                placeholder="เช่น 50" min="0" step="0.01" required>
+
+            <label>ลิงก์รูปภาพอาหาร</label>
+            <input type="url" id="menuImage"
+                placeholder="https://example.com/image.jpg">
+
+            <label>สถานะเมนู</label>
+            <select id="menuAvailable">
+                <option value="true">พร้อมขาย</option>
+                <option value="false">หมด / ปิดขาย</option>
+            </select>
+
+            <button type="submit" class="primary" id="saveButton">
+                บันทึกเมนู
+            </button>
+
+            <button type="button" class="secondary"
+                id="cancelButton" hidden>
+                ยกเลิก
+            </button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h3>🍽️ รายการอาหารทั้งหมด</h3>
+
+        <p id="menuCount">กำลังโหลดข้อมูล...</p>
+
+        <div class="menu-grid" id="menuList"></div>
+    </section>
+
+</div>
+
+<script type="module" src="js/menu-admin.js"></script>
+
+</body>
+</html>
